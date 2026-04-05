@@ -1,43 +1,49 @@
 import { useState } from "react";
 
-export default function Form() {
-  const [text, setText] = useState("");
-  const [status, setStatus] = useState("typing");
+const Form = () => {
+  const [firsName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
 
-  async function handleSubmit(e) {
+  const handelFirstName = (e) => {
     e.preventDefault();
-    setStatus("sending");
-    await sendMessage(text);
-    setStatus("sent");
-  }
+    setFirstName(e.target.value);
+  };
 
-  const isSending = status === "sending";
-  const isSent = status === "sent";
+  const hadelLastName = (e) => {
+    e.preventDefault();
+    setLastName(e.target.value);
+  };
 
-  if (isSent) {
-    return <h1>Thanks for feedback!</h1>;
-  }
-
+  const fullName = firsName + "" + lastName;
   return (
-    <form onSubmit={handleSubmit}>
-      <p>How was your stay at The Prancing Pony?</p>
-      <textarea
-        disabled={isSending}
-        value={text}
-        onChange={(e) => setText(e.target.value)}
+    <div>
+      <h2>Let’s check you in</h2>
+      <label htmlFor="">First Name</label>
+      <input
+        type="text"
+        name="firstName"
+        id=""
+        value={firsName}
+        onChange={handelFirstName}
+        placeholder="Enter Your First Name"
       />
       <br />
-      <button disabled={isSending} type="submit">
-        Send
-      </button>
-      {isSending && <p>Sending...</p>}
-    </form>
+      <br />
+      <label htmlFor="">Last Name</label>
+      <input
+        type="text"
+        name="lastName"
+        id=""
+        value={lastName}
+        onChange={hadelLastName}
+        placeholder="Enter Your Last Name"
+      />
+      <p>
+        {" "}
+        Your ticket will be issued to: <b>{fullName}</b>
+      </p>
+    </div>
   );
-}
+};
 
-// Pretend to send a message.
-function sendMessage(text) {
-  return new Promise((resolve) => {
-    setTimeout(resolve, 2000);
-  });
-}
+export default Form;
