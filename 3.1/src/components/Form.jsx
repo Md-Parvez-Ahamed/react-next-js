@@ -1,37 +1,43 @@
 import { useState } from "react";
 
-function Form() {
-  const [inputes, setInputs] = useState([
-    {
-      id: 1,
-      name: "input",
-    },
-  ]);
+export default function Form() {
+  const [text, setText] = useState("");
+  const [status, setStatus] = useState("typing");
 
-  const handleAddInput = () => {
-    const nextId = inputes[inputes.length - 1].id + 1;
+  async function handleSubmit(e) {
+    e.preventDefault();
+    setStatus("sending");
+    await sendMessage(text);
+    setStatus("sent");
+  }
 
-    setInputs([
-      ...inputes,
-      {
-        id: nextId,
-        name: "input",
-      },
-    ]);
-  };
+  const isSending = status === "sending";
+  const isSent = status === "sent";
+
+  if (isSent) {
+    return <h1>Thanks for feedback!</h1>;
+  }
+
   return (
-    <div>
-      {inputes.map((input) => (
-        <>
-          <input key={input} type="text" id="" name={input.name} />
-          <br />
-          <br />
-        </>
-      ))}
-
-      <button onClick={handleAddInput}>Add Input</button>
-    </div>
+    <form onSubmit={handleSubmit}>
+      <p>How was your stay at The Prancing Pony?</p>
+      <textarea
+        disabled={isSending}
+        value={text}
+        onChange={(e) => setText(e.target.value)}
+      />
+      <br />
+      <button disabled={isSending} type="submit">
+        Send
+      </button>
+      {isSending && <p>Sending...</p>}
+    </form>
   );
 }
 
-export default Form;
+// Pretend to send a message.
+function sendMessage(text) {
+  return new Promise((resolve) => {
+    setTimeout(resolve, 2000);
+  });
+}
