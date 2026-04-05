@@ -1,60 +1,37 @@
 import { useState } from "react";
 
-function submittingForm(answer) {
-  return new Promise((resolve, reject) => {
-    setTimeout(() => {
-      if (answer.toLowerCase() === "dhaka") {
-        resolve();
-      } else {
-        reject(new Error("Good guess but a wrong answer. Try again!"));
-      }
-    }, 3000);
-  });
-}
+function Form() {
+  const [inputes, setInputs] = useState([
+    {
+      id: 1,
+      name: "input",
+    },
+  ]);
 
-const Form = () => {
-  const [answer, setAnswer] = useState("");
-  const [error, setError] = useState(null);
+  const handleAddInput = () => {
+    const nextId = inputes[inputes.length - 1].id + 1;
 
-  const [status, setStatus] = useState("typing");
-
-  if (status === "success") return <h1>That's right!</h1>;
-
-  const handleChange = (e) => {
-    setError(null);
-    setAnswer(e.target.value);
-  };
-  const handeleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus("submiting");
-    try {
-      await submittingForm(answer);
-      setStatus("success");
-    } catch (err) {
-      setStatus("typing");
-      setError(err.message);
-    }
+    setInputs([
+      ...inputes,
+      {
+        id: nextId,
+        name: "input",
+      },
+    ]);
   };
   return (
     <div>
-      <h2>City quiz</h2>
-      <p>What city is located on two continents?</p>
-      <form onSubmit={handeleSubmit}>
-        <textarea
-          value={answer}
-          onChange={handleChange}
-          disabled={status === "submitting"}
-        ></textarea>
-        <br />
-        <button disabled={answer === "" || status === "submitting"}>
-          Submit
-        </button>
-        {status === "submitting" && <p>Loading...</p>}
-        {error && <p className="Error">There was an Error... {error}</p>}
-      </form>
-      <hr />
+      {inputes.map((input) => (
+        <>
+          <input key={input} type="text" id="" name={input.name} />
+          <br />
+          <br />
+        </>
+      ))}
+
+      <button onClick={handleAddInput}>Add Input</button>
     </div>
   );
-};
+}
 
 export default Form;
