@@ -1,0 +1,7 @@
+@import "tailwindcss";
+
+@theme {
+  --container-center: true;
+  --container-padding: 1.25rem;
+  --color-primary: #00d991;
+}
