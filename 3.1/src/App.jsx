@@ -1,18 +1,14 @@
-import Comments from "../src/components/comments/Comments.jsx";
+import Form from "./components/Form";
+import SaveButton from "./components/SaveButton";
+import StatusBar from "./components/StatusBar";
+
 const App = () => {
-  // const [isPlaying, setIsPlaying] = useState(false);
   return (
     <div>
-      {/* <VideoPlayer
-        isPlaying={isPlaying}
-        src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4"
-      />
-      <button onClick={() => setIsPlaying(!isPlaying)}>
-        {isPlaying ? "Pause" : "Play"}
-      </button> */}
-      {/* <Map /> */}
-      {/* <Dialogue /> */}
-      <Comments postId="1" />
+      <StatusBar />
+      <SaveButton />
+      <hr />
+      <Form />
     </div>
   );
 };
